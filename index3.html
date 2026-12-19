@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تألق</title>
+<link rel="manifest" href="manifest3.json">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<meta name="theme-color" content="#0b1a4a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="نموذج تجريبي لتطبيق فيديوهات سكاشن لطلبة كلية. الطالب يسجل بالتليفون والباسورد، يختار الفرقة ثم تربوي أو تكنولوجي ثم القسم ثم مواد التخصص أو التربوية، ويشوف الفيديوهات ويسأل مساعد ذكي بالصوت أو الكتابة أو صورة معلّم عليها.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#14302b;--mut:#5d7570;--pri:#0f6b5c;--acc:#e8a33d;--line:#d9e3df;--onpri:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a18;--card:#162623;--ink:#e6f1ee;--mut:#9ab3ad;--pri:#3fb8a3;--acc:#f0b552;--line:#25403b;--onpri:#06231e}}
+:root[data-theme="dark"]{--bg:#0e1a18;--card:#162623;--ink:#e6f1ee;--mut:#9ab3ad;--pri:#3fb8a3;--acc:#f0b552;--line:#25403b;--onpri:#06231e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;max-width:460px;margin-inline:auto;min-height:100vh}
+.screen{display:none;padding:20px}.screen.on{display:block}
+h1{font-size:26px;font-weight:800;margin:8px 0 6px}h2{font-size:20px;font-weight:800;margin:6px 0 6px}
+p.s{color:var(--mut);margin:0 0 16px;line-height:1.7}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:var(--pri);color:var(--onpri);font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.btn.alt{background:var(--acc);color:#241a05}
+.grid{display:grid;gap:12px}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:18px;cursor:pointer;text-align:start}
+.opt small{display:block;font-weight:400;color:var(--mut);font-size:14px;margin-top:2px}
+.big{padding:26px 18px;border:2px solid var(--pri)}
+.back{background:none;border:0;color:var(--pri);font:inherit;font-weight:600;cursor:pointer;padding:4px 0;margin-bottom:6px}
+.vid{display:flex;gap:12px;align-items:center;padding:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px;cursor:pointer;width:100%;color:var(--ink);font:inherit;text-align:start}
+.th{flex:none;width:96px;height:62px;border-radius:10px;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-size:22px}
+.vid.lock .th{background:var(--mut)}.vid b{display:block;font-size:15px}.vid span{color:var(--mut);font-size:13px}
+.tag{background:var(--acc);color:#241a05!important;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800}
+.note{margin-top:22px;padding:12px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mut);font-size:13px;line-height:1.7}
+.err{color:#c0392b;font-size:14px;min-height:20px;margin-top:8px}
+.player{aspect-ratio:16/9;border-radius:14px;background:#0c1f1b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:42px;margin-bottom:12px}
+.pbar{height:6px;border-radius:9px;background:var(--line);margin-bottom:12px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--acc)}
+.row{display:flex;gap:8px}.row .btn{margin-top:0;font-size:15px}
+#chat{margin-top:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:12px}
+#msgs{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.m{padding:10px 12px;border-radius:12px;line-height:1.8;font-size:15px;max-width:92%;white-space:pre-wrap}
+.m.u{background:var(--pri);color:var(--onpri);align-self:flex-start}
+.m.a{background:var(--bg);border:1px solid var(--line);align-self:flex-end}
+.m small{display:block;opacity:.75;font-size:12px;margin-top:4px}
+.m img{display:block;max-width:100%;border-radius:8px;margin-bottom:6px}
+.send{display:flex;gap:6px}.send input{flex:1;min-width:0}
+.send .btn{width:auto;margin-top:0;padding:0 14px}
+.mic{flex:none;border:0;border-radius:12px;background:var(--acc);color:#241a05;font:inherit;font-weight:800;padding:0 12px;cursor:pointer;min-width:46px;min-height:46px}
+.mic.rec{background:#c0392b;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.mic.rec{animation:none}}
+#pv{display:flex;align-items:center;gap:8px;margin-bottom:8px}#pv img{height:54px;border-radius:8px}
+#pv button{border:0;background:var(--line);color:var(--ink);border-radius:50%;width:28px;height:28px;cursor:pointer}
+#ed{position:fixed;inset:0;z-index:20;background:var(--bg);padding:16px;overflow:auto;max-width:460px;margin:auto}
+#cv{width:100%;touch-action:none;border-radius:12px;background:#000;margin:8px 0}
+</style>
+</head>
+<body>
+
+<section class="screen on" id="login">
+  <h1>مرحبًا، لنبدأ رحلة تعلّم جديدة</h1>
+  <p class="s">سجّلي دخول عشان تشوفي فيديوهات السكاشن بتاعة فرقتك.</p>
+  <label for="ph">رقم التليفون</label>
+  <input id="ph" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off">
+  <label for="pw">الباسورد</label>
+  <input id="pw" type="password" placeholder="الباسورد" autocomplete="off">
+  <div class="err" id="err"></div>
+  <button class="btn" onclick="auth('in')">دخول</button>
+  <button class="btn alt" onclick="auth('up')">إنشاء حساب جديد</button>
+  <div class="note">أول مرة؟ اضغطي "إنشاء حساب جديد" بالرقم والباسورد اللي تحبيهم، وبعد كده تدخلي بيهم بس. الباسورد 6 حروف أو أرقام على الأقل.</div>
+</section>
+
+<section class="screen" id="pick">
+  <button class="back" id="pb">رجوع</button>
+  <button class="back" style="float:left" onclick="logout()">خروج</button>
+  <h2 id="pt"></h2>
+  <p class="s" id="ps"></p>
+  <div class="grid" id="pl"></div>
+</section>
+
+<section class="screen" id="subjects">
+  <button class="back" onclick="backSubs()">رجوع</button>
+  <h2 id="subTitle"></h2>
+  <p class="s" id="subSub"></p>
+  <input id="q" placeholder="ابحثي عن مادة" oninput="render()" style="margin-bottom:14px">
+  <div class="grid" id="subList"></div>
+</section>
+
+<section class="screen" id="videos">
+  <button class="back" onclick="show('subjects')">رجوع</button>
+  <h2 id="vidTitle"></h2>
+  <div id="vidList" style="margin-top:12px"></div>
+</section>
+
+<section class="screen" id="watch">
+  <button class="back" onclick="show('videos')">رجوع</button>
+  <div class="player"><span id="pi">▶</span><span id="tm" style="font-size:16px">0:00</span></div>
+  <div class="pbar"><i id="pf"></i></div>
+  <div class="row">
+    <button class="btn" id="pp" onclick="togglePlay()">إيقاف</button>
+    <button class="btn alt" onclick="askNow()">وقّف واسأل المساعد</button>
+  </div>
+  <h2 id="wTitle" style="margin-top:18px"></h2>
+  <p class="s" id="wMeta"></p>
+  <div id="chat" hidden>
+    <div id="msgs"></div>
+    <div id="pv" hidden><img id="pvi" alt="الصورة المعلّمة"><button onclick="clrImg()" aria-label="شيل الصورة">✕</button></div>
+    <div class="send">
+      <input id="qin" placeholder="اكتبي اللي مش فاهماه" onkeydown="if(event.key==='Enter')sendQ()">
+      <button class="mic" id="mic" onclick="toggleMic()" aria-label="تكلّمي">🎤</button>
+      <button class="mic" onclick="$('fi').click()" aria-label="ابعتي صورة">📷</button>
+      <input type="file" id="fi" accept="image/*" hidden onchange="pickImg(this)">
+      <button class="btn" onclick="sendQ()">إرسال</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="pay">
+  <button class="back" onclick="show('videos')">رجوع</button>
+  <h2>اشتراك الفرقة</h2>
+  <p class="s">اشتراك واحد يفتحلك كل فيديوهات سكاشن فرقتك.</p>
+  <div class="opt" style="cursor:default"><span>اشتراك الفرقة<small>كل المواد والسكاشن</small></span><b>400 جنيه</b></div>
+  <button class="btn alt" onclick="subscribe()">ادفعي بفودافون كاش أو فوري</button>
+  <div class="note">في النسخة الحقيقية هنا بتتوصل بوابة دفع زي Paymob.</div>
+</section>
+
+<div id="ed" hidden>
+  <h2>علّمي على الجزء اللي مش فاهماه</h2>
+  <p class="s">ارسمي بصباعك على الصورة.</p>
+  <canvas id="cv"></canvas>
+  <div class="row">
+    <button class="btn alt" onclick="resetCv()">امسحي العلامة</button>
+    <button class="btn" onclick="doneCv()">تمام</button>
+  </div>
+  <button class="btn" style="background:var(--mut)" onclick="$('ed').hidden=true">إلغاء</button>
+</div>
+
+<script>
+function $(i){return document.getElementById(i)}
+var DEPTS=['إلكترونيات','تحكم','إنتاج','أجهزة','مدني','عمارة','نسيج','تبريد وتكييف'];
+var DATA={"الفرقة الأولى|تربوي|شعبة عامة|كل المواد": ["قضايا مجتمعية", "فيزياء تطبيقية", "طرق تدريس التعليم التكنولوجي", "موضوعات في الطاقة والمياه والبيئة", "اختياري 1 (تاريخ التكنولوجيا)", "الرياضيات", "اللغة الإنجليزية", "الرسم الصناعي"], "الفرقة التانية|تربوي|إنتاج|مواد التخصص": ["تكنولوجيا المواد", "إحصاء", "تقنيات وصل المعادن", "نظرية الآلات", "لغة إنجليزية فنية", "انتقال حرارة"], "الفرقة التانية|تربوي|إنتاج|مواد تربوية": ["الاستراتيجيات والتنظيم الذاتي", "التدريس المصغر"], "الفرقة التانية|تربوي|أجهزة|مواد التخصص": ["عمليات التصنيع", "إحصاء", "ميكانيكا وديناميكا تطبيقية", "كهرباء وإلكترونيات تطبيقية", "لغة إنجليزية فنية", "تكنولوجيا المواد"], "الفرقة التانية|تربوي|أجهزة|مواد تربوية": ["الاستراتيجيات والتنظيم الذاتي", "التدريس المصغر"], "الفرقة التانية|تربوي|عمارة|مواد التخصص": ["تكنولوجيا التشطيبات المعمارية 1", "إحصاء", "تكنولوجيا الإنشاءات المعمارية 1", "تكنولوجيا مواد الخرسانة", "لغة إنجليزية فنية", "رسومات معمارية"], "الفرقة التانية|تربوي|عمارة|مواد تربوية": ["الاستراتيجيات والتنظيم الذاتي", "التدريس المصغر"], "الفرقة التانية|تربوي|مدني|مواد التخصص": ["تحليل الإجهادات", "إحصاء", "تكنولوجيا مواد الخرسانة", "رسم مدني", "لغة إنجليزية فنية", "أساسيات تكنولوجيا التشييد"], "الفرقة التانية|تربوي|مدني|مواد تربوية": ["الاستراتيجيات والتنظيم الذاتي", "التدريس المصغر"], "الفرقة التانية|تربوي|نسيج|مواد التخصص": ["تركيبات واختبارات النسيج", "إحصاء", "تكنولوجيا الغزل", "لغة إنجليزية فنية", "الخامات النسيجية"], "الفرقة التانية|تربوي|نسيج|مواد تربوية": ["الاستراتيجيات والتنظيم الذاتي", "التدريس المصغر"], "الفرقة التانية|تربوي|إلكترونيات|مواد التخصص": ["لغات برمجة", "إحصاء", "أساسيات إلكترونية", "تقنيات كهربية", "لغة إنجليزية فنية", "دوائر منطقية"], "الفرقة التانية|تربوي|إلكترونيات|مواد تربوية": ["الاستراتيجيات والتنظيم الذاتي", "التدريس المصغر"], "الفرقة التانية|تربوي|تحكم|مواد التخصص": ["لغات برمجة", "إحصاء", "مبادئ إلكترونية", "دوائر كهربية", "لغة إنجليزية فنية", "دوائر منطقية"], "الفرقة التانية|تربوي|تحكم|مواد تربوية": ["الاستراتيجيات والتنظيم الذاتي", "التدريس المصغر"], "الفرقة التانية|تربوي|تبريد وتكييف|مواد التخصص": ["آلات كهربائية وتحكم", "إحصاء", "موائع حرارية", "أساسيات التبريد", "لغة إنجليزية فنية", "انتقال حرارة وكتلة"], "الفرقة التانية|تربوي|تبريد وتكييف|مواد تربوية": ["الاستراتيجيات والتنظيم الذاتي", "التدريس المصغر"], "الفرقة التالتة|تربوي|إنتاج|مواد التخصص": ["تكنولوجيا قطع المعادن", "تكنولوجيا تشكيل المعادن", "أنظمة التحكم الهيدروليكية والنيوماتيكية", "تكنولوجيا السباكة المعدنية", "رسم فني بالحاسب"], "الفرقة التالتة|تربوي|إنتاج|مواد تربوية": ["أسس التعليم الصناعي", "التحديات والفرص في تعليم المعلمين"], "الفرقة التالتة|تربوي|أجهزة|مواد التخصص": ["تحكم آلي", "ديناميكا حرارية", "أنظمة القوى الهيدروليكية", "تكنولوجيا المواد المراقبة", "رسم فني بالحاسب"], "الفرقة التالتة|تربوي|أجهزة|مواد تربوية": ["أسس التعليم الصناعي", "التحديات والفرص في تعليم المعلمين"], "الفرقة التالتة|تربوي|عمارة|مواد التخصص": ["تقنيات التركيبات في المباني", "المساحة", "التقنيات الحديثة للواجهات المعمارية", "التركيبات الصحية للمباني", "تطبيقات معمارية باستخدام الحاسوب"], "الفرقة التالتة|تربوي|عمارة|مواد تربوية": ["أسس التعليم الصناعي", "التحديات والفرص في تعليم المعلمين"], "الفرقة التالتة|تربوي|مدني|مواد التخصص": ["تصميم خرسانة 1", "تكنولوجيا الإنشاءات", "ميكانيكا التربة", "مساحة متقدمة", "رسم بالحاسب"], "الفرقة التالتة|تربوي|مدني|مواد تربوية": ["أسس التعليم الصناعي", "التحديات والفرص في تعليم المعلمين"], "الفرقة التالتة|تربوي|نسيج|مواد التخصص": ["صباغة المنسوجات الطبيعية", "تطبيقات النسيج اليدوي", "التحكم الآلي في الصناعات النسيجية", "ماكينات الصباغة والطباعة", "تطبيقات الحاسب في الصناعات النسيجية"], "الفرقة التالتة|تربوي|نسيج|مواد تربوية": ["أسس التعليم الصناعي", "التحديات والفرص في تعليم المعلمين"], "الفرقة التالتة|تربوي|إلكترونيات|مواد التخصص": ["إلكترونيات القدرة", "إلكترونيات ضوئية", "تقنيات القياس الإلكترونية", "آلات كهربائية خاصة", "رسم فني بالحاسب"], "الفرقة التالتة|تربوي|إلكترونيات|مواد تربوية": ["أسس التعليم الصناعي", "التحديات والفرص في تعليم المعلمين"], "الفرقة التالتة|تربوي|تحكم|مواد التخصص": ["تشخيص وإصلاح الأعطال الكهربائية", "نظرية التحكم", "القياسات والآلات", "آلات كهربية", "رسم فني بالحاسب"], "الفرقة التالتة|تربوي|تحكم|مواد تربوية": ["أسس التعليم الصناعي", "التحديات والفرص في تعليم المعلمين"], "الفرقة التالتة|تربوي|تبريد وتكييف|مواد التخصص": ["الأحمال الحرارية", "الثلاجات ومكيفات الهواء صديقة البيئة", "ثلاجات المنازل والمركبات", "ورش تكييف الهواء", "رسم فني بالحاسب"], "الفرقة التالتة|تربوي|تبريد وتكييف|مواد تربوية": ["أسس التعليم الصناعي", "التحديات والفرص في تعليم المعلمين"], "الفرقة الرابعة|تربوي|إنتاج|مواد التخصص": ["تصميم العدة والاستنباط", "ضبط الجودة وتوكيدها", "الميكاترونيك والروبوتات"], "الفرقة الرابعة|تربوي|إنتاج|مواد تربوية": ["أخلاقيات المهنة", "التعلم الافتراضي في التعليم التكنولوجي"], "الفرقة الرابعة|تربوي|أجهزة|مواد التخصص": ["منظومة التبريد وتكييف الهواء", "اهتزازات ميكانيكية", "النمذجة والمحاكاة للنظم الديناميكية"], "الفرقة الرابعة|تربوي|أجهزة|مواد تربوية": ["أخلاقيات المهنة", "التعلم الافتراضي في التعليم التكنولوجي"], "الفرقة الرابعة|تربوي|عمارة|مواد التخصص": ["مخالفات البناء وتقنيات إعادة تدويرها", "تقنيات العمارة الذكية", "اقتصاديات البناء"], "الفرقة الرابعة|تربوي|عمارة|مواد تربوية": ["أخلاقيات المهنة", "التعلم الافتراضي في التعليم التكنولوجي"], "الفرقة الرابعة|تربوي|مدني|مواد التخصص": ["تطبيقات الأساسات", "ضبط الجودة في مجال التشييد", "تقنيات إعادة تدوير المخالفات"], "الفرقة الرابعة|تربوي|مدني|مواد تربوية": ["أخلاقيات المهنة", "التعلم الافتراضي في التعليم التكنولوجي"], "الفرقة الرابعة|تربوي|إلكترونيات|مواد التخصص": ["تكنولوجيا معالجة الإشارة", "الرؤية بالحاسب ومعالجة الصور", "المتحكمات الدقيقة وتطبيقاتها"], "الفرقة الرابعة|تربوي|إلكترونيات|مواد تربوية": ["أخلاقيات المهنة", "التعلم الافتراضي في التعليم التكنولوجي"], "الفرقة الرابعة|تربوي|تحكم|مواد التخصص": ["تطبيقات المتحكمات الدقيقة", "آلات كهربائية خاصة", "دوائر التحكم التقليدي والتركيبات الكهربائية"], "الفرقة الرابعة|تربوي|تحكم|مواد تربوية": ["أخلاقيات المهنة", "التعلم الافتراضي في التعليم التكنولوجي"], "الفرقة الرابعة|تربوي|تبريد وتكييف|مواد التخصص": ["التهوية في الأنفاق وتركيبات التكييف المركزي", "محطات الطاقة", "الضواغط والمراوح"], "الفرقة الرابعة|تربوي|تبريد وتكييف|مواد تربوية": ["أخلاقيات المهنة", "التعلم الافتراضي في التعليم التكنولوجي"], "الفرقة الرابعة|تربوي|نسيج|مواد التخصص": ["تكنولوجيا الأقمشة غير المنسوجة", "دراسة الجدوى وإدارة المصانع", "تكنولوجيا الموضة"], "الفرقة الرابعة|تربوي|نسيج|مواد تربوية": ["أخلاقيات المهنة", "التعلم الافتراضي في التعليم التكنولوجي"]};
+var S={year:'',track:'',dept:'',type:'',subj:'',paid:false};
+function show(id){
+  if(id!=='watch')stopPlay();
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+  $(id).classList.add('on');window.scrollTo(0,0);
+}
+var SB=null;
+try{SB=window.supabase.createClient('https://wyfwjyninwurnorgnfuf.supabase.co','sb_publishable_3zhYSx__ofSMFSFhZQy9nA_GO0Y28Lw')}catch(e){}
+function mail(p){return p.replace(/\\D/g,'')+'@tallaq.app'}
+async function auth(mode){
+  var p=$('ph').value.replace(/\\D/g,''),w=$('pw').value,er=$('err');
+  if(p.length<10){er.textContent='اكتبي رقم التليفون صح (10 أرقام على الأقل).';return}
+  if(w.length<6){er.textContent='الباسورد لازم يكون 6 حروف أو أرقام على الأقل.';return}
+  if(!SB){er.textContent='مفيش اتصال بالنت. جرّبي تاني.';return}
+  er.textContent='لحظة...';
+  var r;
+  try{r=mode==='up'?await SB.auth.signUp({email:mail(p),password:w}):await SB.auth.signInWithPassword({email:mail(p),password:w})}
+  catch(e){er.textContent='مفيش اتصال بالنت. جرّبي تاني.';return}
+  if(r.error){
+    var m=r.error.message||'';
+    er.textContent=/already|registered/i.test(m)?'الرقم ده مسجّل قبل كده. اضغطي "دخول".':/invalid|credentials/i.test(m)?'رقم التليفون أو الباسورد غلط.':'حصلت مشكلة: '+m;
+    return}
+  if(mode==='up'&&!(r.data&&r.data.session)){er.textContent='اتعمل الحساب. اضغطي "دخول" دلوقتي.';return}
+  er.textContent='';sYear();
+}
+if(SB)SB.auth.getSession().then(function(x){if(x.data&&x.data.session)sYear()});
+function logout(){if(SB)SB.auth.signOut();show('login')}
+function pick(title,sub,items,fn,back){
+  $('pt').textContent=title;$('ps').textContent=sub||'';
+  var box=$('pl');box.innerHTML='';
+  if(!items.length)box.innerHTML='<p class="s">لسه مفيش أقسام هنا. هتظهر أول ما تتضاف.</p>';
+  items.forEach(function(n){
+    var b=document.createElement('button');b.className='opt'+(n==='مواد التخصص'?' big':'');
+    b.textContent=n;b.onclick=function(){fn(n)};box.appendChild(b);
+  });
+  $('pb').onclick=back;show('pick');
+}
+function sYear(){pick('أنتِ في أنهي فرقة؟','هتختاري مرة واحدة والتطبيق يفتح على فرقتك.',['الفرقة الأولى','الفرقة التانية','الفرقة التالتة','الفرقة الرابعة'],function(y){S.year=y;sTrack()},function(){show('login')})}
+function sTrack(){pick(S.year,'أنتِ في أنهي نظام؟',['تربوي','تكنولوجي'],function(t){S.track=t;sDept()},sYear)}
+function sDept(){pick('اختاري قسمك',S.year+' – '+S.track,(function(){var o=[];Object.keys(DATA).forEach(function(k){var p=k.split('|');if(p[0]===S.year&&p[1]===S.track&&p[2]!=='عام'&&o.indexOf(p[2])<0)o.push(p[2])});return o})(),function(d){S.dept=d;if(S.year==='الفرقة الأولى'){S.type='كل المواد';openSubs()}else sType()},sTrack)}
+function sType(){pick(S.dept==='عام'?S.year:S.dept,S.year+' – '+S.track,['مواد التخصص','مواد تربوية'],function(t){S.type=t;openSubs()},S.dept==='عام'?sTrack:sDept)}
+function backSubs(){if(S.year==='الفرقة الأولى')sDept();else sType()}
+function backSubs(){if(S.year==='الفرقة الأولى')sDept();else sType()}
+function backSubs(){if(S.year==='الفرقة الأولى')sDept();else sType()}
+function openSubs(){$('subTitle').textContent=S.type==='كل المواد'?S.dept:S.type;$('subSub').textContent=[S.year,S.track,S.dept==='عام'?'':S.dept].filter(Boolean).join(' – ');$('q').value='';render();show('subjects')}
+function render(){
+  var q=$('q').value.trim(),box=$('subList');box.innerHTML='';
+  var list=(DATA[[S.year,S.track,S.dept,S.type].join('|')]||[]).filter(function(n){return n.indexOf(q)>-1});
+  if(!list.length){box.innerHTML='<p class="s">'+(q?'مفيش مادة بالاسم ده. جرّبي كلمة تانية.':'لسه مفيش مواد هنا. هتظهر أول ما تتضاف.')+'</p>';return}
+  list.forEach(function(n){
+    var b=document.createElement('button');b.className='opt';
+    b.innerHTML='<span></span>';b.firstChild.textContent=n;
+    b.onclick=function(){openSubject(n)};box.appendChild(b);
+  });
+}
+function openSubject(n){
+  S.subj=n;$('vidTitle').textContent=n;
+  var box=$('vidList');box.innerHTML='';
+  for(var i=1;i<=6;i++){(function(i){
+    var free=i===1,open=free||S.paid;
+    var b=document.createElement('button');b.className='vid'+(open?'':' lock');
+    b.innerHTML='<div class="th">'+(open?'▶':'🔒')+'</div><div><b>سكشن '+i+'</b><span>'+(20+i*3)+' دقيقة</span> '+(free?'<span class="tag">مجاني</span>':'')+'</div>';
+    b.onclick=function(){
+      if(open){$('wTitle').textContent='سكشن '+i+' – '+n;$('wMeta').textContent=[S.year,S.track,S.dept==='عام'?'':S.dept].filter(Boolean).join(' – ');show('watch');startPlay()}
+      else show('pay');
+    };
+    box.appendChild(b);
+  })(i)}
+  show('videos');
+}
+function subscribe(){S.paid=true;openSubject(S.subj)}
+
+var T=0,timer=null,playing=false,LEN=1500;
+function fmt(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function upd(){$('tm').textContent=fmt(T);$('pf').style.width=(T/LEN*100)+'%';$('pi').textContent=playing?'▶':'⏸';$('pp').textContent=playing?'إيقاف':'كمّل'}
+function startPlay(){T=0;playing=true;$('msgs').innerHTML='';HIST=[];clrImg();$('chat').hidden=true;clearInterval(timer);timer=setInterval(function(){if(playing&&T<LEN){T+=5;upd()}},1000);upd()}
+function stopPlay(){clearInterval(timer);playing=false}
+function togglePlay(){playing=!playing;upd()}
+function askNow(){
+  playing=false;upd();$('chat').hidden=false;
+  if(!$('msgs').children.length)addMsg('a','وقّفت الفيديو عند الدقيقة '+fmt(T)+'. إيه اللي مش واضح؟ اكتبي أو اتكلمي 🎤 أو ابعتي صورة 📷 من الفيديو وعلّمي على الجزء اللي مش فاهماه.');
+  $('qin').focus();
+}
+function addMsg(w,t,extra,blob){
+  var d=document.createElement('div');d.className='m '+w;
+  if(blob){var im=document.createElement('img');im.alt='صورة من الفيديو';im.src=URL.createObjectURL(blob);d.appendChild(im)}
+  d.appendChild(document.createTextNode(t));
+  if(extra){var s=document.createElement('small');s.textContent=extra;d.appendChild(s)}
+  var b=$('msgs');b.appendChild(d);b.scrollTop=b.scrollHeight;return d;
+}
+
+/* الصوت والAI */
+var DIC=null,SMP=null,base='',wasL=false,HIST=[],IMGB=null;
+if(window.claude&&claude.use){
+  claude.use('sample').then(function(s){SMP=s}).catch(function(){});
+  claude.use('dictation').then(function(d){
+    if(!d)return;DIC=d;var qi=$('qin'),mc=$('mic');
+    d.onPartial(function(e){qi.value=base+e.text});
+    d.onFinal(function(e){base+=e.text+' ';qi.value=base});
+    d.onState(function(e){
+      var on=e.state==='listening';mc.classList.toggle('rec',on);mc.textContent=on?'⏹':'🎤';
+      if(!on&&wasL&&qi.value.trim())sendQ();
+      if(!on)base='';wasL=on;
+    });
+  }).catch(function(){});
+}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rc=null;
+function toggleMic(){
+  if(DIC){if(wasL){DIC.stop()}else{base='';DIC.start().catch(function(){})}return}
+  if(!SR){addMsg('a','المتصفح ده مش بيدعم الميكروفون. افتحي التطبيق من Chrome.');return}
+  if(rc){rc.stop();return}
+  var mc=$('mic'),qi=$('qin');
+  rc=new SR();rc.lang='ar-EG';rc.interimResults=true;rc.continuous=false;
+  rc.onstart=function(){mc.classList.add('rec');mc.textContent='⏹'};
+  rc.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;qi.value=t};
+  rc.onerror=function(e){addMsg('a',e.error==='not-allowed'||e.error==='service-not-allowed'?'اسمحي للتطبيق بالميكروفون من إعدادات الموبايل، وجرّبي تاني.':'الميكروفون مش شغال دلوقتي. جرّبي تاني.')};
+  rc.onend=function(){mc.classList.remove('rec');mc.textContent='🎤';rc=null;if(qi.value.trim())sendQ()};
+  try{rc.start()}catch(err){rc=null}
+}
+/* صورة + تعليم */
+var cv,cx,im0,pen=false;
+function pickImg(e){
+  var f=e.files&&e.files[0];e.value='';if(!f)return;
+  var u=URL.createObjectURL(f);im0=new Image();
+  im0.onload=function(){cv=$('cv');var w=Math.min(im0.width,900);cv.width=w;cv.height=im0.height*w/im0.width;cx=cv.getContext('2d');resetCv();$('ed').hidden=false};
+  im0.src=u;
+}
+function resetCv(){cx.drawImage(im0,0,0,cv.width,cv.height)}
+function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+$('cv').addEventListener('pointerdown',function(e){pen=true;var p=pt(e);cx.strokeStyle='#e11d2e';cx.lineWidth=Math.max(4,cv.width/110);cx.lineCap='round';cx.beginPath();cx.moveTo(p[0],p[1]);cv.setPointerCapture(e.pointerId)});
+$('cv').addEventListener('pointermove',function(e){if(!pen)return;var p=pt(e);cx.lineTo(p[0],p[1]);cx.stroke()});
+$('cv').addEventListener('pointerup',function(){pen=false});
+function doneCv(){cv.toBlob(function(b){IMGB=b;$('pvi').src=URL.createObjectURL(b);$('pv').hidden=false;$('ed').hidden=true;$('qin').focus()},'image/jpeg',.85)}
+function clrImg(){IMGB=null;$('pv').hidden=true}
+
+async function sendQ(){
+  var qi=$('qin'),q=qi.value.trim(),img=IMGB;
+  if(!q&&!img)return;
+  if(!q)q='مش فاهمة الجزء اللي معلّم عليه بالأحمر في الصورة.';
+  qi.value='';base='';clrImg();
+  addMsg('u',q,'عند '+fmt(T),img);
+  if(!SMP){addMsg('a','المساعد الذكي لسه هيتوصّل في النسخة الجاية من تألق.');return}
+  var d=addMsg('a','بفكّر...');var box=$('msgs');
+  var sys='أنت مدرّس خصوصي خبير ومحترف في كلية هندسة تكنولوجية وتربوية بتساعد طالبة. الفرقة: '+S.year+'، النظام: '+S.track+'، القسم: '+(S.dept==='عام'?'عام':S.dept)+'، '+S.type+': '+S.subj+'. الطالبة وقّفت فيديو السكشن عند الدقيقة '+fmt(T)+'. مش معاك نص كلام الدكتور دلوقتي، فاشرح من معرفتك العميقة بالمادة وقول لو محتاج توضيح. جاوب بالعامية المصرية ببساطة، خطوة خطوة، مع أمثلة من الواقع، وحلّ أي مسألة بالتفصيل بالقوانين والوحدات. لو في صورة، الطالبة معلّمة بالأحمر على الجزء اللي مش فاهماه: اشرح الجزء ده تحديدًا. اختم بسؤال تأكيد قصير أو تمرين صغير. لو السؤال بره المادة جاوب باختصار ورجّعها للمادة. من غير markdown أو رموز تنسيق.';
+  var hist=HIST.map(function(h){return (h.role==='user'?'الطالبة: ':'أنت: ')+h.content}).join('\n');
+  HIST.push({role:'user',content:q});
+  var o={modelTier:'default',cache:false,onText:function(e){d.textContent=e.text;box.scrollTop=box.scrollHeight}};
+  try{
+    if(img){var l=await SMP.limits();if(l&&l.images)o.images=[img]}
+    var r=await SMP([{role:'user',content:sys+'\n\nالمحادثة لحد دلوقتي:\n'+hist+'\nالطالبة: '+q+'\n\nرد على آخر رسالة.'}],o);
+    d.textContent=r.text;HIST.push({role:'assistant',content:r.text});
+  }catch(e){d.textContent='مقدرتش أرد دلوقتي. جرّبي تاني بعد شوية.'}
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
