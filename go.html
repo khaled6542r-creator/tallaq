@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تألق</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest-go.json"><meta name="theme-color" content="#0b1a4a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1a4a;color:#fff;font-family:Tahoma,sans-serif}img{width:96px;height:96px;border-radius:22px}</style></head>
+<body><div style="text-align:center"><img src="icon-192.png" alt=""><p>تألق</p></div>
+<script>
+(async function(){
+  try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw-go.js')}catch(e){}
+  var last=14;try{last=Math.max(14,parseInt(localStorage.getItem('tq_v2')||'14',10)||14)}catch(e){}
+  var best=last,k=best+1,miss=0;
+  try{
+    while(miss<6&&k<200){
+      var r=await fetch('app'+k+'.html',{cache:'no-store'});
+      if(r.ok&&(r.headers.get('content-type')||'').indexOf('text/html')>-1){best=k;miss=0}else miss++;
+      k++;
+    }
+  }catch(e){}
+  if(best>last){try{localStorage.setItem('tq_v2',String(best));localStorage.setItem('tq_updated',String(best))}catch(e){}}
+  location.replace('app'+best+'.html');
+})();
+</script></body></html>
